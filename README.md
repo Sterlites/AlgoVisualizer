@@ -30,6 +30,12 @@
 
 ---
 
+## 🚀 Live Demo
+
+**Try it out now!** 👉 [https://019c0b39-5674-70e9-b9d8-117a86b0c5b3.arena.site/](https://019c0b39-5674-70e9-b9d8-117a86b0c5b3.arena.site/)
+
+---
+
 ## ✨ Features
 
 - 🎯 **Three Sorting Algorithms**: Bubble Sort, Quick Sort, and Merge Sort

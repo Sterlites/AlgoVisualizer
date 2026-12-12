@@ -1,121 +1,122 @@
-import { Step } from '../types';
-
-type BarState = 'default' | 'comparing' | 'swapping' | 'sorted' | 'pivot' | 'selected';
-
-interface Bar {
-  value: number;
-  state: BarState;
-}
+import { ArrayBar, Step } from '../types';
 
 export function generateQuickSortSteps(initialArray: number[]): Step[] {
   const steps: Step[] = [];
-  const arr: Bar[] = initialArray.map((value) => ({ value, state: 'default' }));
-  
+  const arr: ArrayBar[] = initialArray.map((value) => ({ value, state: 'default' }));
+  let comparisons = 0;
+  let swaps = 0;
+  let arrayAccesses = 0;
+
   steps.push({
-    array: arr.map((bar) => ({ ...bar })),
-    description: 'Starting Quick Sort - Pick a pivot and partition the array',
+    array: arr.map((b) => ({ ...b })),
+    description: 'Starting Quick Sort — partition array around a pivot element',
+    comparisons,
+    swaps,
+    arrayAccesses,
+    activeLine: 0,
   });
 
-  function resetStates() {
-    arr.forEach((bar) => {
-      if (bar.state !== 'sorted') bar.state = 'default';
-    });
-  }
-
   function partition(low: number, high: number): number {
-    const pivotValue = arr[high].value;
-    
-    resetStates();
+    const pivotVal = arr[high].value;
+    arrayAccesses++;
     arr[high].state = 'pivot';
     steps.push({
-      array: arr.map((bar) => ({ ...bar })),
-      description: `Choosing pivot: ${pivotValue} (last element of current partition)`,
+      array: arr.map((b) => ({ ...b })),
+      description: `Chosen pivot ${pivotVal} at index ${high}`,
       pivot: high,
+      comparisons,
+      swaps,
+      arrayAccesses,
+      activeLine: 2,
     });
 
     let i = low - 1;
-
     for (let j = low; j < high; j++) {
-      resetStates();
-      arr[high].state = 'pivot';
       arr[j].state = 'comparing';
+      comparisons++;
+      arrayAccesses++;
       steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Comparing ${arr[j].value} with pivot ${pivotValue}`,
-        comparing: [j],
+        array: arr.map((b) => ({ ...b })),
+        description: `Comparing ${arr[j].value} with pivot ${pivotVal}`,
+        comparing: [j, high],
         pivot: high,
+        comparisons,
+        swaps,
+        arrayAccesses,
+        activeLine: 2,
       });
 
-      if (arr[j].value < pivotValue) {
+      if (arr[j].value < pivotVal) {
         i++;
         if (i !== j) {
           arr[i].state = 'swapping';
           arr[j].state = 'swapping';
+          swaps++;
+          arrayAccesses += 4;
           steps.push({
-            array: arr.map((bar) => ({ ...bar })),
-            description: `${arr[j].value} < ${pivotValue}, swapping ${arr[i].value} and ${arr[j].value}`,
+            array: arr.map((b) => ({ ...b })),
+            description: `Swapping ${arr[i].value} and ${arr[j].value}`,
             swapping: [i, j],
             pivot: high,
+            comparisons,
+            swaps,
+            arrayAccesses,
+            activeLine: 2,
           });
-
-          const temp = arr[i];
+          const tmp = arr[i];
           arr[i] = arr[j];
-          arr[j] = temp;
-
-          steps.push({
-            array: arr.map((bar) => ({ ...bar })),
-            description: `Swapped elements`,
-            pivot: high,
-          });
+          arr[j] = tmp;
+          arr[i].state = 'default';
         }
       }
+      arr[j].state = 'default';
     }
 
-    // Place pivot in correct position
-    if (i + 1 !== high) {
-      resetStates();
-      arr[i + 1].state = 'swapping';
+    const pivotIdx = i + 1;
+    if (pivotIdx !== high) {
+      arr[pivotIdx].state = 'swapping';
       arr[high].state = 'swapping';
+      swaps++;
+      arrayAccesses += 4;
       steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Placing pivot ${pivotValue} in its correct position`,
-        swapping: [i + 1, high],
+        array: arr.map((b) => ({ ...b })),
+        description: `Placing pivot ${pivotVal} at index ${pivotIdx}`,
+        swapping: [pivotIdx, high],
+        comparisons,
+        swaps,
+        arrayAccesses,
+        activeLine: 2,
       });
-
-      const temp = arr[i + 1];
-      arr[i + 1] = arr[high];
-      arr[high] = temp;
+      const tmp = arr[pivotIdx];
+      arr[pivotIdx] = arr[high];
+      arr[high] = tmp;
+      arr[high].state = 'default';
     }
-
-    arr[i + 1].state = 'sorted';
-    steps.push({
-      array: arr.map((bar) => ({ ...bar })),
-      description: `Pivot ${pivotValue} is now in its final sorted position`,
-    });
-
-    return i + 1;
+    arr[pivotIdx].state = 'sorted';
+    return pivotIdx;
   }
 
   function quickSort(low: number, high: number) {
     if (low < high) {
-      const pi = partition(low, high);
-      quickSort(low, pi - 1);
-      quickSort(pi + 1, high);
-    } else if (low === high) {
+      const p = partition(low, high);
+      quickSort(low, p - 1);
+      quickSort(p + 1, high);
+    } else if (low === high && low >= 0 && low < arr.length) {
       arr[low].state = 'sorted';
-      steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `${arr[low].value} is in its sorted position`,
-      });
     }
   }
 
   quickSort(0, arr.length - 1);
-
-  arr.forEach((bar) => (bar.state = 'sorted'));
+  arr.forEach((b) => {
+    b.state = 'sorted';
+  });
   steps.push({
-    array: arr.map((bar) => ({ ...bar })),
+    array: arr.map((b) => ({ ...b })),
     description: 'Quick Sort complete! Array is sorted.',
+    comparisons,
+    swaps,
+    arrayAccesses,
+    activeLine: 4,
   });
 
   return steps;

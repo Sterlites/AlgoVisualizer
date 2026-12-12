@@ -1,138 +1,125 @@
-import { Step } from '../types';
-
-type BarState = 'default' | 'comparing' | 'swapping' | 'sorted' | 'pivot' | 'selected';
-
-interface Bar {
-  value: number;
-  state: BarState;
-}
+import { ArrayBar, Step } from '../types';
 
 export function generateMergeSortSteps(initialArray: number[]): Step[] {
   const steps: Step[] = [];
-  const arr: Bar[] = initialArray.map((value) => ({ value, state: 'default' }));
-  
+  const arr: ArrayBar[] = initialArray.map((value) => ({ value, state: 'default' }));
+  let comparisons = 0;
+  let swaps = 0;
+  let arrayAccesses = 0;
+
   steps.push({
-    array: arr.map((bar) => ({ ...bar })),
-    description: 'Starting Merge Sort - Divide array and merge sorted halves',
+    array: arr.map((b) => ({ ...b })),
+    description: 'Starting Merge Sort — recursively divide and merge sorted halves',
+    comparisons,
+    swaps,
+    arrayAccesses,
+    activeLine: 0,
   });
 
-  function resetStates() {
-    arr.forEach((bar) => {
-      if (bar.state !== 'sorted') bar.state = 'default';
-    });
-  }
-
   function merge(left: number, mid: number, right: number) {
-    const leftArr: Bar[] = [];
-    const rightArr: Bar[] = [];
+    const leftArr = arr.slice(left, mid + 1).map((b) => b.value);
+    const rightArr = arr.slice(mid + 1, right + 1).map((b) => b.value);
+    arrayAccesses += right - left + 1;
 
-    for (let i = left; i <= mid; i++) {
-      leftArr.push({ ...arr[i] });
-    }
-    for (let i = mid + 1; i <= right; i++) {
-      rightArr.push({ ...arr[i] });
-    }
-
-    resetStates();
-    for (let i = left; i <= right; i++) {
-      arr[i].state = 'selected';
-    }
-    steps.push({
-      array: arr.map((bar) => ({ ...bar })),
-      description: `Merging subarrays [${leftArr.map(b => b.value).join(', ')}] and [${rightArr.map(b => b.value).join(', ')}]`,
-    });
-
-    let i = 0, j = 0, k = left;
+    let i = 0;
+    let j = 0;
+    let k = left;
 
     while (i < leftArr.length && j < rightArr.length) {
-      resetStates();
-      
+      comparisons++;
+      arrayAccesses += 2;
+      arr[k].state = 'comparing';
       steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Comparing ${leftArr[i].value} and ${rightArr[j].value}`,
-        comparing: [left + i, mid + 1 + j],
+        array: arr.map((b) => ({ ...b })),
+        description: `Merging: comparing ${leftArr[i]} and ${rightArr[j]}`,
+        comparing: [k],
+        comparisons,
+        swaps,
+        arrayAccesses,
+        activeLine: 5,
       });
 
-      if (leftArr[i].value <= rightArr[j].value) {
-        arr[k] = { ...leftArr[i], state: 'swapping' };
-        steps.push({
-          array: arr.map((bar) => ({ ...bar })),
-          description: `Placing ${leftArr[i].value} (smaller or equal)`,
-        });
+      if (leftArr[i] <= rightArr[j]) {
+        arr[k].value = leftArr[i];
         i++;
       } else {
-        arr[k] = { ...rightArr[j], state: 'swapping' };
-        steps.push({
-          array: arr.map((bar) => ({ ...bar })),
-          description: `Placing ${rightArr[j].value} (smaller)`,
-        });
+        arr[k].value = rightArr[j];
         j++;
       }
+      swaps++;
+      arrayAccesses++;
+      arr[k].state = 'swapping';
+      steps.push({
+        array: arr.map((b) => ({ ...b })),
+        description: `Placed ${arr[k].value} at index ${k}`,
+        swapping: [k],
+        comparisons,
+        swaps,
+        arrayAccesses,
+        activeLine: 5,
+      });
+      arr[k].state = left === 0 && right === arr.length - 1 ? 'sorted' : 'default';
       k++;
     }
 
     while (i < leftArr.length) {
-      arr[k] = { ...leftArr[i], state: 'swapping' };
+      arr[k].value = leftArr[i];
+      swaps++;
+      arrayAccesses += 2;
+      arr[k].state = 'swapping';
       steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Placing remaining element ${leftArr[i].value}`,
+        array: arr.map((b) => ({ ...b })),
+        description: `Copying remaining ${leftArr[i]} to index ${k}`,
+        swapping: [k],
+        comparisons,
+        swaps,
+        arrayAccesses,
+        activeLine: 5,
       });
+      arr[k].state = left === 0 && right === arr.length - 1 ? 'sorted' : 'default';
       i++;
       k++;
     }
 
     while (j < rightArr.length) {
-      arr[k] = { ...rightArr[j], state: 'swapping' };
+      arr[k].value = rightArr[j];
+      swaps++;
+      arrayAccesses += 2;
+      arr[k].state = 'swapping';
       steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Placing remaining element ${rightArr[j].value}`,
+        array: arr.map((b) => ({ ...b })),
+        description: `Copying remaining ${rightArr[j]} to index ${k}`,
+        swapping: [k],
+        comparisons,
+        swaps,
+        arrayAccesses,
+        activeLine: 5,
       });
+      arr[k].state = left === 0 && right === arr.length - 1 ? 'sorted' : 'default';
       j++;
       k++;
     }
-
-    resetStates();
-    steps.push({
-      array: arr.map((bar) => ({ ...bar })),
-      description: `Merged: [${arr.slice(left, right + 1).map(b => b.value).join(', ')}]`,
-    });
   }
 
   function mergeSort(left: number, right: number) {
-    if (left < right) {
-      const mid = Math.floor((left + right) / 2);
-      
-      resetStates();
-      for (let i = left; i <= mid; i++) {
-        arr[i].state = 'comparing';
-      }
-      steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Dividing: processing left half [${left}...${mid}]`,
-      });
-      
-      mergeSort(left, mid);
-      
-      resetStates();
-      for (let i = mid + 1; i <= right; i++) {
-        arr[i].state = 'comparing';
-      }
-      steps.push({
-        array: arr.map((bar) => ({ ...bar })),
-        description: `Dividing: processing right half [${mid + 1}...${right}]`,
-      });
-      
-      mergeSort(mid + 1, right);
-      merge(left, mid, right);
-    }
+    if (left >= right) return;
+    const mid = Math.floor((left + right) / 2);
+    mergeSort(left, mid);
+    mergeSort(mid + 1, right);
+    merge(left, mid, right);
   }
 
   mergeSort(0, arr.length - 1);
-
-  arr.forEach((bar) => (bar.state = 'sorted'));
+  arr.forEach((b) => {
+    b.state = 'sorted';
+  });
   steps.push({
-    array: arr.map((bar) => ({ ...bar })),
+    array: arr.map((b) => ({ ...b })),
     description: 'Merge Sort complete! Array is sorted.',
+    comparisons,
+    swaps,
+    arrayAccesses,
+    activeLine: 5,
   });
 
   return steps;

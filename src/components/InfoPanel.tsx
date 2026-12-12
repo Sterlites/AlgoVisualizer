@@ -33,15 +33,15 @@ export function InfoPanel({
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="bg-slate-700/40 rounded-lg p-2">
             <p className="text-[11px] text-slate-400">Comparisons</p>
-            <p className="text-yellow-400 font-mono font-bold text-sm">{comparisons ?? 'â€”'}</p>
+            <p className="text-yellow-400 font-mono font-bold text-sm">{comparisons ?? '—'}</p>
           </div>
           <div className="bg-slate-700/40 rounded-lg p-2">
             <p className="text-[11px] text-slate-400">Swaps</p>
-            <p className="text-red-400 font-mono font-bold text-sm">{swaps ?? 'â€”'}</p>
+            <p className="text-red-400 font-mono font-bold text-sm">{swaps ?? '—'}</p>
           </div>
           <div className="bg-slate-700/40 rounded-lg p-2">
             <p className="text-[11px] text-slate-400">Accesses</p>
-            <p className="text-indigo-400 font-mono font-bold text-sm">{arrayAccesses ?? 'â€”'}</p>
+            <p className="text-indigo-400 font-mono font-bold text-sm">{arrayAccesses ?? '—'}</p>
           </div>
         </div>
       </div>

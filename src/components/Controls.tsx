@@ -139,7 +139,7 @@ export function Controls({
       </div>
 
       <p className="text-center text-xs text-slate-500">
-        Shortcuts: <span className="text-slate-400">Space</span> Play/Pause Â· <span className="text-slate-400">â†/â†’</span> Step Â· <span className="text-slate-400">R</span> Reset Â· <span className="text-slate-400">M</span> Mute
+        Shortcuts: <span className="text-slate-400">Space</span> Play/Pause · <span className="text-slate-400">←/→</span> Step · <span className="text-slate-400">R</span> Reset · <span className="text-slate-400">M</span> Mute
       </p>
     </div>
   );

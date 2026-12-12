@@ -30,9 +30,9 @@ export function generateSteps(algorithm: Algorithm, array: number[]): Step[] {
 export const algorithmInfo: Record<Algorithm, AlgorithmInfo> = {
   bubble: {
     name: 'Bubble Sort',
-    timeComplexity: 'O(nÂ²)',
+    timeComplexity: 'O(n²)',
     bestTime: 'O(n)',
-    worstTime: 'O(nÂ²)',
+    worstTime: 'O(n²)',
     spaceComplexity: 'O(1)',
     stable: true,
     description:
@@ -47,9 +47,9 @@ export const algorithmInfo: Record<Algorithm, AlgorithmInfo> = {
   },
   selection: {
     name: 'Selection Sort',
-    timeComplexity: 'O(nÂ²)',
-    bestTime: 'O(nÂ²)',
-    worstTime: 'O(nÂ²)',
+    timeComplexity: 'O(n²)',
+    bestTime: 'O(n²)',
+    worstTime: 'O(n²)',
     spaceComplexity: 'O(1)',
     stable: false,
     description:
@@ -66,9 +66,9 @@ export const algorithmInfo: Record<Algorithm, AlgorithmInfo> = {
   },
   insertion: {
     name: 'Insertion Sort',
-    timeComplexity: 'O(nÂ²)',
+    timeComplexity: 'O(n²)',
     bestTime: 'O(n)',
-    worstTime: 'O(nÂ²)',
+    worstTime: 'O(n²)',
     spaceComplexity: 'O(1)',
     stable: true,
     description:
@@ -105,7 +105,7 @@ export const algorithmInfo: Record<Algorithm, AlgorithmInfo> = {
     name: 'Quick Sort',
     timeComplexity: 'O(n log n)',
     bestTime: 'O(n log n)',
-    worstTime: 'O(nÂ²)',
+    worstTime: 'O(n²)',
     spaceComplexity: 'O(log n)',
     stable: false,
     description:

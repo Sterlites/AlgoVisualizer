@@ -9,7 +9,7 @@ export function generateSelectionSortSteps(initialArray: number[]): Step[] {
 
   steps.push({
     array: arr.map((b) => ({ ...b })),
-    description: 'Starting Selection Sort â€” find the minimum element in each pass',
+    description: 'Starting Selection Sort — find the minimum element in each pass',
     comparisons,
     swaps,
     arrayAccesses,
@@ -120,7 +120,7 @@ export function generateInsertionSortSteps(initialArray: number[]): Step[] {
   arr[0].state = 'sorted';
   steps.push({
     array: arr.map((b) => ({ ...b })),
-    description: 'Starting Insertion Sort â€” first element is trivially sorted',
+    description: 'Starting Insertion Sort — first element is trivially sorted',
     comparisons,
     swaps,
     arrayAccesses,
@@ -215,7 +215,7 @@ export function generateHeapSortSteps(initialArray: number[]): Step[] {
 
   steps.push({
     array: arr.map((b) => ({ ...b })),
-    description: 'Starting Heap Sort â€” building max heap',
+    description: 'Starting Heap Sort — building max heap',
     comparisons,
     swaps,
     arrayAccesses,

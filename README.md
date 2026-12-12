@@ -1,223 +1,84 @@
-# 🎨 Algorithm Visualizer
+# Algorithm Visualizer
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-7.2.4-646CFF?logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-4.1.17-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
-</p>
+An interactive, state-of-the-art sorting algorithm visualizer built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS 4**â€”designed for exploring algorithm behavior through step-by-step animation, live operation telemetry, pseudocode tracing, Web Audio sonification, and side-by-side race comparisons.
 
-<p align="center">
-  <b>An interactive, step-by-step sorting algorithm visualizer built with React and TypeScript</b>
-</p>
-
-<p align="center">
-  <a href="#-live-demo">🚀 Live Demo</a> •
-  <a href="#-features">✨ Features</a> •
-  <a href="#-algorithms">📊 Algorithms</a> •
-  <a href="#-getting-started">🚀 Getting Started</a> •
-  <a href="#-project-structure">📁 Structure</a>
-</p>
+**Live Demo:** [View Live Deployment](https://019c0b39-5674-70e9-b9d8-117a86b0c5b3.arena.site/)
 
 ---
 
-## 🖼️ Preview
+## Features
 
-![Algorithm Visualizer Preview](https://via.placeholder.com/1200x600/1e293b/ffffff?text=Algorithm+Visualizer+Preview)
+- **6 Sorting Algorithms:** Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, and Heap Sort.
+- **Side-by-Side Compare Mode:** Race two algorithms simultaneously on the exact same input array with synchronized playback.
+- **Live Telemetry:** Real-time counters for comparisons, swaps/writes, and array accesses.
+- **Interactive Pseudocode Trace:** Highlights the active line of pseudocode at every step of execution.
+- **Web Audio Sonification:** Zero-dependency pitch-mapped audio synthesis for comparisons and swaps with an instant mute toggle.
+- **Interactive Timeline & Playback:** Drag-to-seek scrubber, `0.5x`â€“`8x` playback speeds, step forward/backward, and keyboard shortcuts (`Space` Play/Pause, `â†`/`â†’` Step, `R` Reset, `M` Mute).
+- **Flexible Input Generation:** Random, Reversed, Nearly Sorted, Few Unique presets, plus custom comma-separated array input (`5â€“30` elements, values `5â€“100`).
 
-*Interactive visualization of sorting algorithms with real-time step-by-step playback*
+## Algorithm Complexity & Stability
 
----
+| Algorithm | Best | Average | Worst | Space | Stable |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Bubble Sort** | `O(n)` | `O(nÂ²)` | `O(nÂ²)` | `O(1)` | Yes |
+| **Selection Sort** | `O(nÂ²)` | `O(nÂ²)` | `O(nÂ²)` | `O(1)` | No |
+| **Insertion Sort** | `O(n)` | `O(nÂ²)` | `O(nÂ²)` | `O(1)` | Yes |
+| **Merge Sort** | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(n)` | Yes |
+| **Quick Sort** | `O(n log n)` | `O(n log n)` | `O(nÂ²)` | `O(log n)` | No |
+| **Heap Sort** | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(1)` | No |
 
-## 🚀 Live Demo
-
-**Try it out now!** 👉 [https://019c0b39-5674-70e9-b9d8-117a86b0c5b3.arena.site/](https://019c0b39-5674-70e9-b9d8-117a86b0c5b3.arena.site/)
-
----
-
-## ✨ Features
-
-- 🎯 **Three Sorting Algorithms**: Bubble Sort, Quick Sort, and Merge Sort
-- 🎬 **Step-by-Step Visualization**: Watch each comparison, swap, and merge in real-time
-- 🎮 **Interactive Controls**: Play, pause, step forward/backward, and reset
-- ⚡ **Adjustable Speed**: Control the animation speed from 0.5x to 4x
-- 🎨 **Multiple Array Types**: Generate random, reversed, or nearly-sorted arrays
-- 📱 **Responsive Design**: Works seamlessly on desktop and mobile devices
-- 🌙 **Modern Dark UI**: Beautiful gradient backgrounds with glassmorphism effects
-- 🏷️ **Visual Indicators**: Color-coded bars (comparing, swapping, sorted, pivot)
-- 📚 **Algorithm Info Panel**: Real-time descriptions and complexity analysis
-
----
-
-## 📊 Algorithms
-
-| Algorithm | Time Complexity | Space Complexity | Description |
-|-----------|----------------|------------------|-------------|
-| **Bubble Sort** | O(n²) | O(1) | Repeatedly compares adjacent elements and swaps them if they are in the wrong order |
-| **Quick Sort** | O(n log n) | O(log n) | Picks a pivot element and partitions the array around it |
-| **Merge Sort** | O(n log n) | O(n) | Divides the array into halves, recursively sorts them, then merges back together |
-
-### Visual States
-
-- 🔵 **Default**: Standard array element
-- 🟡 **Comparing**: Elements being compared
-- 🔴 **Swapping**: Elements being swapped
-- 🟢 **Sorted**: Element in final sorted position
-- 🟣 **Pivot**: Pivot element (Quick Sort)
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js** 18.x or higher
-- **npm** 9.x or higher (or **yarn** / **pnpm**)
+- **Node.js** `18.x+`
+- **npm** `9.x+`
 
-### Installation
-
-1. **Clone the repository**
+### Installation & Local Development
 
 ```bash
-git clone https://github.com/yourusername/algo-visualizer.git
-cd algo-visualizer
-```
-
-2. **Install dependencies**
-
-```bash
+git clone https://github.com/Sterlites/AlgoVisualizer.git
+cd AlgoVisualizer
 npm install
-```
-
-3. **Start the development server**
-
-```bash
 npm run dev
 ```
 
-4. **Open your browser**
+### Production Build
 
-Navigate to [`http://localhost:5173`](http://localhost:5173)
-
----
-
-## 🛠️ Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start the Vite development server with HMR |
-| `npm run build` | Build the project for production (single file output) |
-| `npm run preview` | Preview the production build locally |
-
----
-
-## 📁 Project Structure
-
-```
-algo-visualizer/
-├── 📄 index.html              # HTML entry point
-├── 📄 package.json            # Dependencies and scripts
-├── 📄 tsconfig.json           # TypeScript configuration
-├── 📄 vite.config.ts          # Vite configuration
-├── 📁 src/
-│   ├── 📄 main.tsx            # Application entry point
-│   ├── 📄 App.tsx             # Main application component
-│   ├── 📄 types.ts            # TypeScript type definitions
-│   ├── 📄 index.css           # Global styles
-│   ├── 📁 algorithms/         # Sorting algorithm implementations
-│   │   ├── 📄 index.ts        # Algorithm exports and info
-│   │   ├── 📄 bubbleSort.ts   # Bubble Sort visualization
-│   │   ├── 📄 quickSort.ts    # Quick Sort visualization
-│   │   └── 📄 mergeSort.ts    # Merge Sort visualization
-│   ├── 📁 components/         # React components
-│   │   ├── 📄 AlgorithmSelector.tsx  # Algorithm selection UI
-│   │   ├── 📄 ArrayBars.tsx          # Array visualization bars
-│   │   ├── 📄 ArrayControls.tsx      # Array generation controls
-│   │   ├── 📄 Controls.tsx           # Playback controls
-│   │   └── 📄 InfoPanel.tsx          # Algorithm information panel
-│   └── 📁 utils/
-│       └── 📄 cn.ts           # Tailwind class name utilities
+```bash
+npm run build
+npm run preview
 ```
 
----
+## Project Structure
 
-## 🏗️ Tech Stack
+```text
+AlgoVisualizer/
+â”œâ”€â”€ index.html
+â”œâ”€â”€ package.json
+â”œâ”€â”€ tsconfig.json
+â”œâ”€â”€ vite.config.ts
+â””â”€â”€ src/
+    â”œâ”€â”€ App.tsx
+    â”œâ”€â”€ types.ts
+    â”œâ”€â”€ algorithms/
+    â”‚   â”œâ”€â”€ additionalSorts.ts
+    â”‚   â”œâ”€â”€ bubbleSort.ts
+    â”‚   â”œâ”€â”€ index.ts
+    â”‚   â”œâ”€â”€ mergeSort.ts
+    â”‚   â””â”€â”€ quickSort.ts
+    â”œâ”€â”€ components/
+    â”‚   â”œâ”€â”€ AlgorithmSelector.tsx
+    â”‚   â”œâ”€â”€ ArrayBars.tsx
+    â”‚   â”œâ”€â”€ ArrayControls.tsx
+    â”‚   â”œâ”€â”€ Controls.tsx
+    â”‚   â””â”€â”€ InfoPanel.tsx
+    â””â”€â”€ utils/
+        â”œâ”€â”€ cn.ts
+        â””â”€â”€ sound.ts
+```
 
-- **[React 19](https://react.dev/)** - UI library with hooks and concurrent features
-- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
-- **[Vite](https://vitejs.dev/)** - Next-generation frontend build tool
-- **[Tailwind CSS 4](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile)** - Bundles app into a single HTML file
+## Credits & Author
 
----
-
-## 🎮 How to Use
-
-1. **Select an Algorithm**: Choose from Bubble Sort, Quick Sort, or Merge Sort
-2. **Configure Array**: Adjust the array size (5-30 elements) and select array type
-3. **Generate Array**: Click to generate random, reversed, or nearly-sorted arrays
-4. **Control Playback**: Use the control bar to play, pause, step through, or reset
-5. **Adjust Speed**: Use the speed slider to control animation speed
-6. **Watch & Learn**: Observe the algorithm steps with color-coded visual feedback
-
----
-
-## 🌟 Key Features Explained
-
-### Step Generation
-Each algorithm implementation generates a sequence of steps that capture the state of the array at each significant operation. This allows for precise playback control and detailed visualization.
-
-### Visual Feedback
-- **Color Coding**: Different colors indicate what operation is happening
-- **Description Panel**: Real-time text description of each step
-- **Progress Tracking**: Visual progress bar and step counter
-
-### Array Generation
-- **Random**: Completely random values for general testing
-- **Reversed**: Worst-case scenario for some algorithms
-- **Nearly Sorted**: Minimal swaps needed, good for best-case analysis
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Ideas for Contributions
-
-- 🆕 Add more sorting algorithms (Heap Sort, Insertion Sort, Selection Sort)
-- 🎨 Add light/dark theme toggle
-- 📊 Add performance metrics and comparison charts
-- 🔊 Add sound effects for swaps and comparisons
-- 💾 Add export functionality for algorithm steps
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- Inspired by various algorithm visualizers across the web
-- Built with modern web technologies for optimal performance
-- Designed for educational purposes to help understand sorting algorithms
-
----
-
-<p align="center">
-  Made with ❤️ by <a href="https://github.com/yourusername">Your Name</a>
-</p>
-
-<p align="center">
-  ⭐ Star this repository if you found it helpful!
-</p>
+- **Project Attribution:** Credited to **[Sterlites.com](https://sterlites.com)**
+- **Repository Owner:** **[Rohit Dwivedi (RDx) (@Sterlites)](https://github.com/Sterlites)**
